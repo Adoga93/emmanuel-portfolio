@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loom Sample Deck — Emmanuel Ode | AI Academy by TS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080b10;
+      --surface: #111622;
+      --surface-2: #171e2e;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --amber: #f59e0b;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: radial-gradient(circle at 12% 10%, rgba(16, 185, 129, 0.12), transparent 40%),
+                  radial-gradient(circle at 88% 85%, rgba(245, 158, 11, 0.08), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow: hidden;
+    }
+
+    .deck {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px 48px 22px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .slide {
+      display: none;
+      flex: 1;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 0;
+    }
+
+    .slide.active { display: flex; }
+
+    .slide-inner {
+      width: 100%;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2rem, 3.6vw, 2.9rem);
+      line-height: 1.12;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+    }
+
+    h1 span { color: var(--accent); }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 780px;
+      margin: 0 0 26px;
+      line-height: 1.5;
+    }
+
+    /* Slide 1: 2 vs 13 Layers */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .stack-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .stack-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.18rem;
+      margin: 0 0 16px;
+      text-align: center;
+    }
+
+    .big-blocks {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .big-block {
+      border-radius: 14px;
+      padding: 46px 20px;
+      text-align: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .block-fe { background: linear-gradient(135deg, #f59e0b, #d97706); }
+    .block-be { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+
+    .layers-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .layer-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 8px;
+      color: #f8fafc;
+      background: var(--surface-2);
+      border-left: 4px solid var(--accent);
+    }
+
+    .layer-pill.amber { border-left-color: #f59e0b; }
+    .layer-pill.blue { border-left-color: #3b82f6; }
+    .layer-pill.red { border-left-color: #ef4444; }
+    .layer-pill.purple { border-left-color: #a855f7; }
+
+    /* Slide 2: 4 Buckets */
+    .buckets-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .bucket {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 14px;
+      padding: 20px 18px;
+    }
+
+    .bucket-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .bucket h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.12rem;
+      margin: 0 0 8px;
+    }
+
+    .bucket p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .formula-bar {
+      background: var(--surface-2);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 12px;
+      padding: 16px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.94rem;
+    }
+
+    /* Slide 3: Proof */
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .proof-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .proof-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: #6ee7b7;
+      margin-bottom: 8px;
+    }
+
+    .proof-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem;
+      margin: 0 0 10px;
+    }
+
+    .proof-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /* Slide 4: Course Roadmap */
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .module-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+    }
+
+    .module-card .m-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--amber);
+      margin-bottom: 6px;
+    }
+
+    .module-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem;
+      margin: 0 0 8px;
+    }
+
+    .module-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .ctrl-btns {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    button {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover { border-color: var(--accent); }
+    button.primary { background: var(--accent); color: #052e1e; border-color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <div class="topbar">
+      <div class="brand"><span class="dot"></span><span>Emmanuel Adoga Ode • AI Academy by TS Sample</span></div>
+      <div class="mono" id="counter">Slide 1 / 4</div>
+    </div>
+
+    <!-- SLIDE 1 -->
+    <section class="slide active">
+      <div class="slide-inner">
+        <span class="eyebrow">01 • THE REALITY CHECK</span>
+        <h1>Why Most "Vibe-Coded" Apps Break—<span>and How I Teach Beginners to Ship</span></h1>
+        <p class="subtitle">AI demos look easy because they only show a frontend. Real production apps need security, data, and deployment—so I teach beginners how to handle all of them without jargon.</p>
+        <div class="compare-grid">
+          <div class="stack-card">
+            <h3>What Vibe Coders Think Full-Stack Is</h3>
+            <div class="big-blocks">
+              <div class="big-block block-fe">Frontend</div>
+              <div class="big-block block-be">Backend</div>
+            </div>
+          </div>
+          <div class="stack-card">
+            <h3>Full-Stack Production Reality (13 Layers)</h3>
+            <div class="layers-list">
+              <div class="layer-pill amber">1. Frontend UI</div>
+              <div class="layer-pill blue">2. APIs &amp; Backend Logic</div>
+              <div class="layer-pill">3. Database &amp; Storage</div>
+              <div class="layer-pill">4. Auth &amp; Permissions</div>
+              <div class="layer-pill">5. Hosting &amp; Deployment</div>
+              <div class="layer-pill blue">6. Cloud &amp; Compute</div>
+              <div class="layer-pill amber">7. CI/CD &amp; Version Control</div>
+              <div class="layer-pill red">8. Security &amp; RLS</div>
+              <div class="layer-pill red">9. Rate Limiting</div>
+              <div class="layer-pill purple">10. Caching &amp; CDN</div>
+              <div class="layer-pill purple">11. Load Balancing</div>
+              <div class="layer-pill red">12. Error Tracking &amp; Logs</div>
+              <div class="layer-pill blue">13. Availability &amp; Recovery</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section class="slide">
+      <div class="slide-inner">
+        <span class="eyebrow">02 • THE BEGINNER FRAMEWORK</span>
+        <h1>Compressing 13 Layers into <span>4 Simple Buckets</span></h1>
+        <p class="subtitle">Beginners don’t need to memorize 13 DevOps terms on Day 1. They just need a clear mental model before writing their prompt.</p>
+        <div class="buckets-grid">
+          <div class="bucket">
+            <div class="bucket-num">BUCKET 01</div>
+            <h3>Frontend</h3>
+            <p>What users see and click—buttons, forms, dashboards, and mobile responsiveness.</p>
+          </div>
+          <div class="bucket">
+            <div class="bucket-num">BUCKET 02</div>
+            <h3>Backend</h3>
+            <p>The engine and rules—processing files, calling APIs, and handling edge cases.</p>
+          </div>
+          <div class="bucket">
+            <div class="bucket-num">BUCKET 03</div>
+            <h3>Database</h3>
+            <p>Where records live safely—users, certificates, logs, and permissions.</p>
+          </div>
+          <div class="bucket">
+            <div class="bucket-num">BUCKET 04</div>
+            <h3>Deployment</h3>
+            <p>Taking it live on a real URL with GitHub, Vercel, or Cloudflare—not stuck on localhost.</p>
+          </div>
+        </div>
+        <div class="formula-bar">
+          <div><strong style="color:#6ee7b7;">Prompt Formula I Teach:</strong> <span class="mono">Role + Goal + 4-Bucket Architecture + Strict Constraints</span></div>
+          <div class="mono" style="color:var(--amber);">Zero vague 1-line prompts</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3 -->
+    <section class="slide">
+      <div class="slide-inner">
+        <span class="eyebrow">03 • LIVE PROOF</span>
+        <h1>Built &amp; Shipped Live <span>Using This Exact Workflow</span></h1>
+        <p class="subtitle">Everything I teach is backed by real, public production tools I’ve built and deployed.</p>
+        <div class="proof-grid">
+          <div class="proof-card">
+            <div class="proof-tag">LIVE AT OPTISQUEEZE.COM</div>
+            <h3>OptiSqueeze</h3>
+            <p>Browser-native PDF, PPTX, DOCX, image, and video compressor with zero cloud upload and instant side-by-side quality comparison.</p>
+          </div>
+          <div class="proof-card">
+            <div class="proof-tag">165 CERTIFICATES ISSUED</div>
+            <h3>IOHA Certificates Platform</h3>
+            <p>Production Next.js + PostgreSQL app generating QR-verified PDF certificates across 5 international webinars with CSV &amp; ZIP exports.</p>
+          </div>
+          <div class="proof-card">
+            <div class="proof-tag">₦0/MO SAAS COST</div>
+            <h3>Automated Class Recorder</h3>
+            <p>Playwright bot + Next.js portal + Cloudflare Tunnels built so instructors record and archive every online class for free.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4 -->
+    <section class="slide">
+      <div class="slide-inner">
+        <span class="eyebrow">04 • 4-HOUR COURSE ROADMAP</span>
+        <h1>Vibe Coding &amp; Building Real Web Apps <span>(4 Hours)</span></h1>
+        <p class="subtitle">Practical, plain-English, milestone-tested—taking complete beginners from idea to a live public URL.</p>
+        <div class="modules-grid">
+          <div class="module-card">
+            <div class="m-meta">MODULE 1 • 45 MIN</div>
+            <h3>Foundations &amp; The 4-Bucket Model</h3>
+            <p>How AI coding works, the 4 buckets of every app, and setting up ChatGPT, Gemini, Cursor, Lovable &amp; Antigravity.</p>
+          </div>
+          <div class="module-card">
+            <div class="m-meta">MODULE 2 • 55 MIN</div>
+            <h3>Prompting Architecture That Ships</h3>
+            <p>Writing plain-English product specs, avoiding 1-line prompt traps, and generating a working UI live.</p>
+          </div>
+          <div class="module-card">
+            <div class="m-meta">MODULE 3 • 65 MIN</div>
+            <h3>Fixing AI Hallucinations &amp; Real Data</h3>
+            <p>Debugging errors without panic, connecting forms &amp; storage, and testing edge cases like a real user.</p>
+          </div>
+          <div class="module-card">
+            <div class="m-meta">MODULE 4 • 75 MIN</div>
+            <h3>Going Live &amp; Capstone Build</h3>
+            <p>Deploying free via GitHub + Vercel/Pages and building a complete business tool end-to-end.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="controls">
+      <span>Use ← / → arrow keys or buttons • Press F11 for fullscreen before recording Loom</span>
+      <div class="ctrl-btns">
+        <button onclick="move(-1)">← Prev</button>
+        <button class="primary" onclick="move(1)">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let idx = 0;
+    const slides = document.querySelectorAll('.slide');
+    const counter = document.getElementById('counter');
+    function show(n) {
+      idx = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      counter.textContent = `Slide ${idx + 1} / ${slides.length}`;
+    }
+    function move(d) { show(idx + d); }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === ' ') move(1);
+      if (e.key === 'ArrowLeft') move(-1);
+    });
+  </script>
+</body>
+</html>

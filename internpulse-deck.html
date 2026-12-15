@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InternPulse Week 1 — Introduction to Vibe Coding | Emmanuel Ode</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080b10;
+      --surface: #111622;
+      --surface-2: #171e2e;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: radial-gradient(circle at 12% 10%, rgba(16, 185, 129, 0.12), transparent 40%),
+                  radial-gradient(circle at 88% 85%, rgba(245, 158, 11, 0.08), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow: hidden;
+    }
+
+    .deck {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 42px 16px;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .slide {
+      display: none;
+      flex: 1;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 0;
+    }
+
+    .slide.active { display: flex; }
+    .slide-inner { width: 100%; }
+
+    .eyebrow {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.65rem, 2.8vw, 2.3rem);
+      line-height: 1.14;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+
+    h1 span { color: var(--accent); }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.94rem;
+      max-width: 780px;
+      margin: 0 0 18px;
+      line-height: 1.45;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+
+    .card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.04rem;
+      margin: 0 0 8px;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Interactive Polls */
+    .poll-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .poll-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+
+    .poll-header h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      margin: 0;
+    }
+
+    .poll-hint {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--amber);
+    }
+
+    .poll-opt {
+      position: relative;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: border-color 0.2s;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+    }
+
+    .poll-opt:last-child { margin-bottom: 0; }
+    .poll-opt:hover { border-color: var(--accent); }
+
+    .poll-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      background: rgba(16, 185, 129, 0.18);
+      width: 0%;
+      transition: width 0.35s ease;
+      z-index: 0;
+    }
+
+    .poll-label, .poll-stat {
+      position: relative;
+      z-index: 1;
+    }
+
+    .poll-stat {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: #6ee7b7;
+    }
+
+    .callout {
+      margin-top: 12px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      color: #fde68a;
+    }
+
+    /* Concept Check Cards */
+    .choice-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .choice-card:hover { border-color: rgba(255, 255, 255, 0.3); }
+    .choice-card.correct {
+      border-color: var(--accent);
+      background: rgba(16, 185, 129, 0.1);
+    }
+    .choice-card.wrong {
+      border-color: var(--red);
+      background: rgba(239, 68, 68, 0.08);
+    }
+
+    .choice-badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .prompt-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      background: #090d14;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: #e2e8f0;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+
+    .feedback-box {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border-left: 4px solid var(--accent);
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .feedback-box.show { display: block; }
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .ctrl-btns { display: flex; gap: 8px; align-items: center; }
+
+    button {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    button:hover { border-color: var(--accent); }
+    button.primary { background: var(--accent); color: #052e1e; border-color: var(--accent); }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <div class="topbar">
+      <div class="brand"><span class="dot"></span><span>InternPulse • AI Foundations &amp; Vibe Coding (Week 1)</span></div>
+    </div>
+
+    <!-- SLIDE 1: WELCOME & WHY IT MATTERS -->
+    <section class="slide active">
+      <div class="slide-inner">
+        <span class="eyebrow">WEEK 1 • INTRODUCTION TO VIBE CODING</span>
+        <h1>Building Your First App with AI—<span>Why This Skill Changes Everything</span></h1>
+        <p class="subtitle">Before we touch any tool, let’s align on why you’re here, what you’ll actually build in this cohort, and how plain English is now a software-building skill.</p>
+        <div class="grid-3">
+          <div class="card">
+            <h3 style="color:#6ee7b7;">1. No 2-Year Syntax Wall</h3>
+            <p>You don’t need to memorize years of code before solving real problems. If you can explain a workflow clearly in English, AI can help you build it.</p>
+          </div>
+          <div class="card">
+            <h3 style="color:#6ee7b7;">2. Real Shipped Tools</h3>
+            <p>This isn’t theory. Using this exact workflow, I’ve shipped live tools like <strong>optisqueeze.com</strong>, a 165-certificate portal, and a free class recorder.</p>
+          </div>
+          <div class="card">
+            <h3 style="color:#6ee7b7;">3. Guided Step-by-Step</h3>
+            <p>Week 1 is about clarity, expectations, and confidence—so nobody feels lost before we start building together in Week 2.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: AUDIENCE POLLS 1 & 2 (DEVICE + PLATFORM) -->
+    <section class="slide">
+      <div class="slide-inner">
+        <span class="eyebrow">INTERACTIVE CHECK-IN • KNOWING OUR ROOM</span>
+        <h1>Quick Audience Polls: <span>Your Device &amp; AI Experience</span></h1>
+        <p class="subtitle">Drop your letter in the chat (or click live) so I know what device you’re on and which AI platform we should start with next class.</p>
+        <div class="grid-2">
+          <div class="poll-box" data-poll="device">
+            <div class="poll-header">
+              <h3>Poll 1: What device are you building on?</h3>
+              <span class="poll-hint">Click to vote</span>
+            </div>
+            <div class="poll-opt" onclick="vote(this)"><div class="poll-fill"></div><span class="poll-label"><strong>A.</strong> Laptop / Desktop (Windows or Mac)</span><span class="poll-stat">0%</span></div>
+            <div class="poll-opt" onclick="vote(this)"><div class="poll-fill"></div><span class="poll-label"><strong>B.</strong> Phone / Tablet only</span><span class="poll-stat">0%</span></div>
+            <div class="poll-opt" onclick="vote(this)"><div class="poll-fill"></div><span class="poll-label"><strong>C.</strong> Phone today, Laptop for practice</span><span class="poll-stat">0%</span></div>
+            <div class="callout"><strong>Can you build an app on a phone?</strong> Yes—browser AI tools work on mobile, though a laptop makes editing &amp; deploying much smoother!</div>
+          </div>
+
+          <div class="poll-box" data-poll="platform">
+            <div class="poll-header">
+              <h3>Poll 2: Which platform have you used before?</h3>
+              <span class="poll-hint">Winner = Next Class</span>
+            </div>
+            <div class="poll-opt" onclick="vote(this)"><div class="poll-fill"></div><span class="poll-label"><strong>A.</strong> ChatGPT</span><span class="poll-stat">0%</span></div>
+            <div class="poll-opt" onclick="vote(this)"><div class="poll-fill"></div><span class="poll-label"><strong>B.</strong> Google Gemini</span><span class="poll-stat">0%</span></div>
+            <div class="poll-opt" onclick="vote(this)"><div class="poll-fill"></div><span class="poll-label"><strong>C.</strong> Lovable / Bolt / Replit / Cursor</span><span class="poll-stat">0%</span></div>
+            <div class="poll-opt" onclick="vote(this)"><div class="poll-fill"></div><span class="poll-label"><strong>D.</strong> None yet (Brand new—welcome!)</span><span class="poll-stat">0%</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: EXPECTATIONS POLL -->
+    <section class="slide">
+      <div class="slide-inner">
+        <span class="eyebrow">INTERACTIVE CHECK-IN • YOUR GOALS</span>
+        <h1>Poll 3: <span>What Do You Want to Achieve Here?</span></h1>
+        <p class="subtitle">Before we write a single prompt, tell me your #1 goal so I can tailor our class projects to what actually matters to you.</p>
+        <div class="poll-box" data-poll="goal">
+          <div class="poll-header">
+            <h3>Pick your main goal for this cohort:</h3>
+            <span class="poll-hint">Click to vote</span>
+          </div>
+          <div class="poll-opt" onclick="vote(this)"><div class="poll-fill"></div><span class="poll-label"><strong>A.</strong> Build a real web app or tool for my business / work</span><span class="poll-stat">0%</span></div>
+          <div class="poll-opt" onclick="vote(this)"><div class="poll-fill"></div><span class="poll-label"><strong>B.</strong> Learn to build &amp; ship apps for clients (freelancing)</span><span class="poll-stat">0%</span></div>
+          <div class="poll-opt" onclick="vote(this)"><div class="poll-fill"></div><span class="poll-label"><strong>C.</strong> Automate repetitive daily tasks without hiring a developer</span><span class="poll-stat">0%</span></div>
+          <div class="poll-opt" onclick="vote(this)"><div class="poll-fill"></div><span class="poll-label"><strong>D.</strong> Understand how AI coding works from scratch</span><span class="poll-stat">0%</span></div>
+        </div>
+        <div class="callout"><strong>Class Promise:</strong> By the end of this program, you won’t just watch videos—you’ll have a live, working app you built yourself.</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: THE 4 SIMPLE BUCKETS -->
+    <section class="slide">
+      <div class="slide-inner">
+        <span class="eyebrow">CORE CONCEPT • ZERO JARGON</span>
+        <h1>Every App Has <span>4 Simple Buckets</span> (The Restaurant Model)</h1>
+        <p class="subtitle">When beginners think of an app as one big mystery, AI gets confused. Split any idea into these 4 parts first:</p>
+        <div class="grid-4">
+          <div class="card" style="border-top:3px solid #f59e0b;">
+            <div class="mono" style="font-size:0.74rem;color:#f59e0b;margin-bottom:6px;">01 • DINING ROOM</div>
+            <h3>Frontend</h3>
+            <p>What users see and click—buttons, forms, colors, and mobile layout.</p>
+          </div>
+          <div class="card" style="border-top:3px solid #3b82f6;">
+            <div class="mono" style="font-size:0.74rem;color:#60a5fa;margin-bottom:6px;">02 • KITCHEN</div>
+            <h3>Backend</h3>
+            <p>The rules and engine—calculations, validations, and logic behind the scenes.</p>
+          </div>
+          <div class="card" style="border-top:3px solid #10b981;">
+            <div class="mono" style="font-size:0.74rem;color:#6ee7b7;margin-bottom:6px;">03 • PANTRY</div>
+            <h3>Database</h3>
+            <p>Where data lives safely—user entries, invoices, or saved lists.</p>
+          </div>
+          <div class="card" style="border-top:3px solid #a855f7;">
+            <div class="mono" style="font-size:0.74rem;color:#c084fc;margin-bottom:6px;">04 • OPENING DOORS</div>
+            <h3>Deployment</h3>
+            <p>Putting your app on a real public link so anyone can use it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: PICK WHICH PROMPT MAKES SENSE -->
+    <section class="slide">
+      <div class="slide-inner">
+        <span class="eyebrow">CONCEPT CHECK #1 • SPOT THE DIFFERENCE</span>
+        <h1>Quick Challenge: <span>Pick Which Prompt Makes Sense</span></h1>
+        <p class="subtitle">If you wanted AI to build a usable business tool on the first try, would you send Prompt A or Prompt B?</p>
+        <div class="grid-2">
+          <div class="choice-card" onclick="pickQuiz(this, false, 'q1', 'Not quite! Prompt A leaves the AI guessing what industry, features, and layout you want—so it usually builds generic fluff.')">
+            <span class="choice-badge">OPTION A</span>
+            <h3>The 1-Line Wish</h3>
+            <div class="prompt-code">"Build me an app for my business."</div>
+          </div>
+          <div class="choice-card" onclick="pickQuiz(this, true, 'q1', 'Spot on! Prompt B gives Role + Goal + Exact Features + Constraints—so AI builds something usable on the very first try.')">
+            <span class="choice-badge">OPTION B</span>
+            <h3>The Structured Prompt</h3>
+            <div class="prompt-code">"Act as a web developer. Build a clean, single-page Invoice &amp; Receipt Maker for a small bakery. Include customer name, item rows with auto-total, and a Print/Save button. Keep it mobile-friendly."</div>
+          </div>
+        </div>
+        <div class="feedback-box" id="q1"></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: PICK WHICH REASON MAKES MORE SENSE -->
+    <section class="slide">
+      <div class="slide-inner">
+        <span class="eyebrow">CONCEPT CHECK #2 • DEBUGGING WITHOUT PANIC</span>
+        <h1>Quick Challenge: <span>Pick Which Reason Makes More Sense</span></h1>
+        <p class="subtitle">When an AI builds the wrong button or breaks a page, what is usually the real reason?</p>
+        <div class="grid-2">
+          <div class="choice-card" onclick="pickQuiz(this, false, 'q2', 'Actually, AI can build great apps—the real issue is almost always missing context or unclear boundaries in the prompt.')">
+            <span class="choice-badge">REASON A</span>
+            <h3>"AI isn’t smart enough to build real apps."</h3>
+            <p style="margin-top:8px;">If it breaks once, you have to throw the whole project away and start over.</p>
+          </div>
+          <div class="choice-card" onclick="pickQuiz(this, true, 'q2', 'Exactly right! When context or boundaries are missing, AI guesses. Give it the exact error and tell it what NOT to touch.')">
+            <span class="choice-badge">REASON B</span>
+            <h3>"The prompt lacked context or boundaries, so AI guessed."</h3>
+            <p style="margin-top:8px;">Fixing it just means pasting the exact issue and giving one clear constraint.</p>
+          </div>
+        </div>
+        <div class="feedback-box" id="q2"></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: LIVE BUILD & WEEK 1 ACTION -->
+    <section class="slide">
+      <div class="slide-inner">
+        <span class="eyebrow">LIVE BUILD DEMO &amp; WEEK 1 HOMEWORK</span>
+        <h1>Let’s Build Our First App <span>Live Right Now</span></h1>
+        <p class="subtitle">Watch how Option B turns plain English into a working app in under 5 minutes—then here’s your Week 1 action step:</p>
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="color:#6ee7b7;">Live Demo Prompt (Copy &amp; Run)</h3>
+            <div class="prompt-code">"Act as a senior frontend developer. Build a single-file HTML/CSS/JS 'Quick Invoice &amp; Expense Calculator' for a small business owner. Include: business name, add/remove line items, automatic Naira (₦) subtotal, and a clean Print Receipt button. Make it dark-themed, responsive, and bug-free."</div>
+          </div>
+          <div class="card">
+            <h3 style="color:#f59e0b;">Your Week 1 Assignment</h3>
+            <p style="margin-bottom:10px;">Before our next class (where we’ll start with the #1 voted platform from Poll 2):</p>
+            <p>1. Write <strong>1 paragraph</strong> describing an app you wish existed for your work or daily life.<br/>
+               2. Break it into your <strong>4 Buckets</strong> (Frontend, Backend, Database, Deployment).<br/>
+               3. Bring it to our next session—we’ll prompt your first version live!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="controls">
+      <span class="mono" id="counter">Slide 1 / 7</span>
+      <div class="ctrl-btns">
+        <button onclick="resetPolls()">Reset Polls</button>
+        <button onclick="move(-1)">← Prev</button>
+        <button class="primary" onclick="move(1)">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let idx = 0;
+    const slides = document.querySelectorAll('.slide');
+    const counter = document.getElementById('counter');
+
+    function show(n) {
+      idx = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      counter.textContent = `Slide ${idx + 1} / ${slides.length}`;
+    }
+    function move(d) { show(idx + d); }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === ' ') move(1);
+      if (e.key === 'ArrowLeft') move(-1);
+    });
+
+    function vote(el) {
+      el.dataset.votes = (parseInt(el.dataset.votes || '0', 10) + 1);
+      const box = el.closest('.poll-box');
+      const opts = [...box.querySelectorAll('.poll-opt')];
+      const total = opts.reduce((sum, o) => sum + parseInt(o.dataset.votes || '0', 10), 0);
+      opts.forEach(o => {
+        const v = parseInt(o.dataset.votes || '0', 10);
+        const pct = total ? Math.round((v / total) * 100) : 0;
+        o.querySelector('.poll-fill').style.width = pct + '%';
+        o.querySelector('.poll-stat').textContent = `${pct}% (${v})`;
+      });
+    }
+
+    function resetPolls() {
+      document.querySelectorAll('.poll-opt').forEach(o => {
+        o.dataset.votes = '0';
+        o.querySelector('.poll-fill').style.width = '0%';
+        o.querySelector('.poll-stat').textContent = '0%';
+      });
+      document.querySelectorAll('.choice-card').forEach(c => c.classList.remove('correct', 'wrong'));
+      document.querySelectorAll('.feedback-box').forEach(f => { f.classList.remove('show'); f.textContent = ''; });
+    }
+
+    function pickQuiz(el, isCorrect, boxId, msg) {
+      const parent = el.parentElement;
+      parent.querySelectorAll('.choice-card').forEach(c => c.classList.remove('correct', 'wrong'));
+      el.classList.add(isCorrect ? 'correct' : 'wrong');
+      const fb = document.getElementById(boxId);
+      fb.textContent = msg;
+      fb.style.borderLeftColor = isCorrect ? 'var(--accent)' : 'var(--red)';
+      fb.classList.add('show');
+    }
+  </script>
+</body>
+</html>

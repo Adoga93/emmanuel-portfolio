@@ -194,6 +194,7 @@
     }
 
     function sendSignal(payload) {
+      payload.id = payload.id || (Date.now() + '-' + Math.random().toString(36).slice(2, 7));
       if (bc) bc.postMessage(payload);
       fetch('https://ntfy.sh/' + topic, {
         method: 'POST',
@@ -245,8 +246,8 @@
     if (bc) bc.onmessage = (e) => handleIncoming(e.data);
 
     try {
-      const ws = new WebSocket(`wss://ntfy.sh/${topic}/ws`);
-      ws.onmessage = (ev) => {
+      const es = new EventSource(`https://ntfy.sh/${topic}/sse?since=2m`);
+      es.onmessage = (ev) => {
         try {
           const outer = JSON.parse(ev.data);
           if (outer.event === 'message' && outer.message) {

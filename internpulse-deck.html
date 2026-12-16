@@ -706,6 +706,7 @@
     });
 
     function broadcastState(payload) {
+      payload.id = payload.id || (Date.now() + '-' + Math.random().toString(36).slice(2, 7));
       if (bc) bc.postMessage(payload);
       fetch('https://ntfy.sh/' + topic, { method: 'POST', body: JSON.stringify(payload) }).catch(() => {});
     }
@@ -756,8 +757,13 @@
 
     function localVote(pollId, optionIdx) { recordVote(pollId, optionIdx, ''); }
 
+    const seenIds = new Set();
     function handleIncoming(msg) {
       if (!msg) return;
+      if (msg.id) {
+        if (seenIds.has(msg.id)) return;
+        seenIds.add(msg.id);
+      }
       if (msg.type === 'hello' && msg.name) {
         participants.add(msg.name);
         document.getElementById('joinedCount').textContent = `${participants.size} joined`;
@@ -767,8 +773,8 @@
 
     if (bc) bc.onmessage = (e) => handleIncoming(e.data);
     try {
-      const ws = new WebSocket(`wss://ntfy.sh/${topic}/ws`);
-      ws.onmessage = (ev) => {
+      const es = new EventSource(`https://ntfy.sh/${topic}/sse?since=2m`);
+      es.onmessage = (ev) => {
         try {
           const outer = JSON.parse(ev.data);
           if (outer.event === 'message' && outer.message) handleIncoming(JSON.parse(outer.message));

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>InternPulse Week 1 — Introduction to Vibe Coding | Emmanuel Ode</title>
+  <title>InternPulse Week 1 — Live Interactive Class | Emmanuel Ode</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
@@ -37,8 +37,8 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 20px 42px 16px;
-      max-width: 1140px;
+      padding: 18px 40px 14px;
+      max-width: 1160px;
       margin: 0 auto;
     }
 
@@ -46,7 +46,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--muted);
     }
 
@@ -72,7 +72,7 @@
       flex: 1;
       align-items: center;
       justify-content: center;
-      padding: 10px 0;
+      padding: 8px 0;
     }
 
     .slide.active { display: flex; }
@@ -81,18 +81,18 @@
     .eyebrow {
       display: inline-block;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: #6ee7b7;
       background: rgba(16, 185, 129, 0.14);
       border: 1px solid rgba(16, 185, 129, 0.35);
       padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     h1 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(1.65rem, 2.8vw, 2.3rem);
+      font-size: clamp(1.6rem, 2.7vw, 2.2rem);
       line-height: 1.14;
       margin: 0 0 8px;
       letter-spacing: -0.02em;
@@ -102,13 +102,13 @@
 
     .subtitle {
       color: var(--muted);
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       max-width: 780px;
-      margin: 0 0 18px;
-      line-height: 1.45;
+      margin: 0 0 16px;
+      line-height: 1.42;
     }
 
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 
@@ -116,28 +116,62 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 18px 20px;
+      padding: 16px 18px;
     }
 
     .card h3 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.04rem;
+      font-size: 1.02rem;
       margin: 0 0 8px;
     }
 
     .card p {
       margin: 0;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: var(--muted);
-      line-height: 1.45;
+      line-height: 1.44;
     }
 
-    /* Interactive Polls */
+    /* Rules & QR */
+    .rules-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .rules-list li {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 0.86rem;
+    }
+
+    .join-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .qr-wrap {
+      background: #ffffff;
+      padding: 10px;
+      border-radius: 12px;
+      display: inline-block;
+    }
+
+    /* Live Polls */
     .poll-box {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px 18px;
+      padding: 14px 16px;
     }
 
     .poll-header {
@@ -145,19 +179,24 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 10px;
-      gap: 10px;
+      gap: 8px;
     }
 
     .poll-header h3 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 1rem;
+      font-size: 0.98rem;
       margin: 0;
     }
 
-    .poll-hint {
+    .timer-pill {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      color: var(--amber);
+      font-size: 0.74rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fde68a;
+      cursor: pointer;
     }
 
     .poll-opt {
@@ -166,14 +205,13 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 9px 12px;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
       cursor: pointer;
       overflow: hidden;
-      transition: border-color 0.2s;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
 
     .poll-opt:last-child { margin-bottom: 0; }
@@ -184,17 +222,13 @@
       left: 0;
       top: 0;
       bottom: 0;
-      background: rgba(16, 185, 129, 0.18);
+      background: rgba(16, 185, 129, 0.22);
       width: 0%;
-      transition: width 0.35s ease;
+      transition: width 0.3s ease;
       z-index: 0;
     }
 
-    .poll-label, .poll-stat {
-      position: relative;
-      z-index: 1;
-    }
-
+    .poll-label, .poll-stat { position: relative; z-index: 1; }
     .poll-stat {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.76rem;
@@ -202,12 +236,12 @@
     }
 
     .callout {
-      margin-top: 12px;
+      margin-top: 10px;
       background: rgba(245, 158, 11, 0.1);
       border: 1px solid rgba(245, 158, 11, 0.35);
       border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 0.84rem;
+      padding: 9px 13px;
+      font-size: 0.82rem;
       color: #fde68a;
     }
 
@@ -216,54 +250,50 @@
       background: var(--surface);
       border: 2px solid var(--border);
       border-radius: 14px;
-      padding: 18px 20px;
+      padding: 16px 18px;
       cursor: pointer;
       transition: all 0.2s ease;
     }
+    .choice-card.correct { border-color: var(--accent); background: rgba(16, 185, 129, 0.1); }
+    .choice-card.wrong { border-color: var(--red); background: rgba(239, 68, 68, 0.08); }
 
-    .choice-card:hover { border-color: rgba(255, 255, 255, 0.3); }
-    .choice-card.correct {
-      border-color: var(--accent);
-      background: rgba(16, 185, 129, 0.1);
-    }
-    .choice-card.wrong {
-      border-color: var(--red);
-      background: rgba(239, 68, 68, 0.08);
+    .choice-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
     }
 
     .choice-badge {
-      display: inline-block;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.72rem;
       padding: 3px 9px;
       border-radius: 6px;
       background: var(--surface-2);
       color: var(--muted);
-      margin-bottom: 10px;
     }
 
     .prompt-code {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       background: #090d14;
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 12px 14px;
+      padding: 11px 13px;
       color: #e2e8f0;
-      line-height: 1.5;
+      line-height: 1.46;
       white-space: pre-wrap;
     }
 
     .feedback-box {
-      margin-top: 14px;
-      padding: 12px 16px;
+      margin-top: 12px;
+      padding: 11px 14px;
       border-radius: 10px;
       background: var(--surface-2);
       border-left: 4px solid var(--accent);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       display: none;
     }
-
     .feedback-box.show { display: block; }
 
     .controls {
@@ -271,24 +301,23 @@
       justify-content: space-between;
       align-items: center;
       border-top: 1px solid var(--border);
-      padding-top: 12px;
-      font-size: 0.82rem;
+      padding-top: 10px;
+      font-size: 0.8rem;
       color: var(--muted);
     }
 
-    .ctrl-btns { display: flex; gap: 8px; align-items: center; }
+    .ctrl-btns { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
 
     button {
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 7px 13px;
+      padding: 6px 11px;
       border-radius: 8px;
       font-weight: 600;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       cursor: pointer;
     }
-
     button:hover { border-color: var(--accent); }
     button.primary { background: var(--accent); color: #052e1e; border-color: var(--accent); }
     .mono { font-family: 'JetBrains Mono', monospace; }
@@ -300,87 +329,115 @@
       <div class="brand"><span class="dot"></span><span>InternPulse • AI Foundations &amp; Vibe Coding (Week 1)</span></div>
     </div>
 
-    <!-- SLIDE 1: WELCOME & WHY IT MATTERS -->
+    <!-- SLIDE 1: CLASS RULES & LIVE JOIN -->
     <section class="slide active">
       <div class="slide-inner">
-        <span class="eyebrow">WEEK 1 • INTRODUCTION TO VIBE CODING</span>
-        <h1>Building Your First App with AI—<span>Why This Skill Changes Everything</span></h1>
-        <p class="subtitle">Before we touch any tool, let’s align on why you’re here, what you’ll actually build in this cohort, and how plain English is now a software-building skill.</p>
-        <div class="grid-3">
-          <div class="card">
-            <h3 style="color:#6ee7b7;">1. No 2-Year Syntax Wall</h3>
-            <p>You don’t need to memorize years of code before solving real problems. If you can explain a workflow clearly in English, AI can help you build it.</p>
-          </div>
-          <div class="card">
-            <h3 style="color:#6ee7b7;">2. Real Shipped Tools</h3>
-            <p>This isn’t theory. Using this exact workflow, I’ve shipped live tools like <strong>optisqueeze.com</strong>, a 165-certificate portal, and a free class recorder.</p>
-          </div>
-          <div class="card">
-            <h3 style="color:#6ee7b7;">3. Guided Step-by-Step</h3>
-            <p>Week 1 is about clarity, expectations, and confidence—so nobody feels lost before we start building together in Week 2.</p>
+        <span class="eyebrow">01 • CLASS FLOW &amp; GROUND RULES</span>
+        <h1>Welcome to Week 1! <span>How This Live Class Works</span></h1>
+        <p class="subtitle">Before we start, let’s set 5 quick ground rules so our sessions stay fast, interactive, and crystal clear for everyone.</p>
+        <div class="grid-2">
+          <ul class="rules-list">
+            <li><strong>1. Join the Live Poll App:</strong> No spamming chat—tap your answers live on your phone or browser tab.</li>
+            <li><strong>2. 15-Second Poll Rule:</strong> Every poll runs on a 15-second timer. Go with your honest instinct!</li>
+            <li><strong>3. Mics Muted Unless Called:</strong> Keeps audio clean so everyone hears clearly.</li>
+            <li><strong>4. Respect Every Starting Level:</strong> Zero jargon shaming—complete beginners are in the right room.</li>
+            <li><strong>5. Build Along, Don’t Just Watch:</strong> Week 1 aligns our goals so Week 2 hits the ground running.</li>
+          </ul>
+          <div class="card join-panel">
+            <div class="mono" style="font-size:0.75rem;color:#6ee7b7;">SCAN OR OPEN TO JOIN LIVE POLLS</div>
+            <div class="qr-wrap" id="qrWrap"></div>
+            <div class="mono" style="font-size:0.76rem;color:#cbd5e1;" id="joinUrlText"></div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <a id="openJoinLink" href="join.html" target="_blank" style="color:var(--accent);font-size:0.8rem;font-weight:600;">Open Student View ↗</a>
+              <span style="color:var(--muted);font-size:0.8rem;">•</span>
+              <span class="mono" style="font-size:0.78rem;color:var(--amber);" id="joinedCount">0 joined</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 2: AUDIENCE POLLS 1 & 2 (DEVICE + PLATFORM) -->
+    <!-- SLIDE 2: WHY THIS MATTERS -->
     <section class="slide">
       <div class="slide-inner">
-        <span class="eyebrow">INTERACTIVE CHECK-IN • KNOWING OUR ROOM</span>
-        <h1>Quick Audience Polls: <span>Your Device &amp; AI Experience</span></h1>
-        <p class="subtitle">Drop your letter in the chat (or click live) so I know what device you’re on and which AI platform we should start with next class.</p>
+        <span class="eyebrow">02 • WHY VIBE CODING MATTERS</span>
+        <h1>Building Your First App with AI—<span>Why This Skill Changes Everything</span></h1>
+        <p class="subtitle">For years, building software meant a two-year syntax wall. Today, plain English is a building tool—and here’s real proof.</p>
+        <div class="grid-3">
+          <div class="card">
+            <h3 style="color:#6ee7b7;">1. Plain English → Live App</h3>
+            <p>If you can clearly explain a workflow in English, AI can help you design, build, and deploy it into a real product.</p>
+          </div>
+          <div class="card">
+            <h3 style="color:#6ee7b7;">2. Real Shipped Proof</h3>
+            <p>Using this exact workflow, I’ve shipped <strong>optisqueeze.com</strong>, a 165-certificate QR platform, and a free class recorder.</p>
+          </div>
+          <div class="card">
+            <h3 style="color:#6ee7b7;">3. Audience-First Teaching</h3>
+            <p>In the next 2 minutes, your live poll votes will tell me your devices, your tools, and what we start with next class.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: LIVE POLLS 1 & 2 (DEVICE + PLATFORM) -->
+    <section class="slide">
+      <div class="slide-inner">
+        <span class="eyebrow">03 • LIVE AUDIENCE CHECK-IN</span>
+        <h1>Live Polls: <span>Your Device &amp; AI Platform</span></h1>
+        <p class="subtitle">Click <strong>Start 15s Timer</strong> to push each poll live to students’ screens—results update automatically here.</p>
         <div class="grid-2">
           <div class="poll-box" data-poll="device">
             <div class="poll-header">
               <h3>Poll 1: What device are you building on?</h3>
-              <span class="poll-hint">Click to vote</span>
+              <span class="timer-pill" onclick="launchPoll('device', 'Poll 1: What device are you building on?', ['A. Laptop / Desktop', 'B. Phone / Tablet only', 'C. Phone today, Laptop later'], this)">▶ Start 15s Timer</span>
             </div>
-            <div class="poll-opt" onclick="vote(this)"><div class="poll-fill"></div><span class="poll-label"><strong>A.</strong> Laptop / Desktop (Windows or Mac)</span><span class="poll-stat">0%</span></div>
-            <div class="poll-opt" onclick="vote(this)"><div class="poll-fill"></div><span class="poll-label"><strong>B.</strong> Phone / Tablet only</span><span class="poll-stat">0%</span></div>
-            <div class="poll-opt" onclick="vote(this)"><div class="poll-fill"></div><span class="poll-label"><strong>C.</strong> Phone today, Laptop for practice</span><span class="poll-stat">0%</span></div>
-            <div class="callout"><strong>Can you build an app on a phone?</strong> Yes—browser AI tools work on mobile, though a laptop makes editing &amp; deploying much smoother!</div>
+            <div class="poll-opt" onclick="localVote('device', 0)"><div class="poll-fill"></div><span class="poll-label"><strong>A.</strong> Laptop / Desktop (Windows or Mac)</span><span class="poll-stat">0% (0)</span></div>
+            <div class="poll-opt" onclick="localVote('device', 1)"><div class="poll-fill"></div><span class="poll-label"><strong>B.</strong> Phone / Tablet only</span><span class="poll-stat">0% (0)</span></div>
+            <div class="poll-opt" onclick="localVote('device', 2)"><div class="poll-fill"></div><span class="poll-label"><strong>C.</strong> Phone today, Laptop for practice</span><span class="poll-stat">0% (0)</span></div>
+            <div class="callout"><strong>Can you build an app on a phone?</strong> Yes—browser AI tools work on mobile, though a laptop makes editing &amp; deploying smoother.</div>
           </div>
 
           <div class="poll-box" data-poll="platform">
             <div class="poll-header">
-              <h3>Poll 2: Which platform have you used before?</h3>
-              <span class="poll-hint">Winner = Next Class</span>
+              <h3>Poll 2: Which AI platform have you used?</h3>
+              <span class="timer-pill" onclick="launchPoll('platform', 'Poll 2: Which AI platform have you used before?', ['A. ChatGPT', 'B. Google Gemini', 'C. Lovable / Bolt / Cursor', 'D. None yet (Brand new)'], this)">▶ Start 15s Timer</span>
             </div>
-            <div class="poll-opt" onclick="vote(this)"><div class="poll-fill"></div><span class="poll-label"><strong>A.</strong> ChatGPT</span><span class="poll-stat">0%</span></div>
-            <div class="poll-opt" onclick="vote(this)"><div class="poll-fill"></div><span class="poll-label"><strong>B.</strong> Google Gemini</span><span class="poll-stat">0%</span></div>
-            <div class="poll-opt" onclick="vote(this)"><div class="poll-fill"></div><span class="poll-label"><strong>C.</strong> Lovable / Bolt / Replit / Cursor</span><span class="poll-stat">0%</span></div>
-            <div class="poll-opt" onclick="vote(this)"><div class="poll-fill"></div><span class="poll-label"><strong>D.</strong> None yet (Brand new—welcome!)</span><span class="poll-stat">0%</span></div>
+            <div class="poll-opt" onclick="localVote('platform', 0)"><div class="poll-fill"></div><span class="poll-label"><strong>A.</strong> ChatGPT</span><span class="poll-stat">0% (0)</span></div>
+            <div class="poll-opt" onclick="localVote('platform', 1)"><div class="poll-fill"></div><span class="poll-label"><strong>B.</strong> Google Gemini</span><span class="poll-stat">0% (0)</span></div>
+            <div class="poll-opt" onclick="localVote('platform', 2)"><div class="poll-fill"></div><span class="poll-label"><strong>C.</strong> Lovable / Bolt / Replit / Cursor</span><span class="poll-stat">0% (0)</span></div>
+            <div class="poll-opt" onclick="localVote('platform', 3)"><div class="poll-fill"></div><span class="poll-label"><strong>D.</strong> None yet (Brand new—welcome!)</span><span class="poll-stat">0% (0)</span></div>
+            <div class="callout"><strong>Next Class Rule:</strong> Whichever platform gets the most votes here is the exact one we start with next class!</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 3: EXPECTATIONS POLL -->
+    <!-- SLIDE 4: LIVE POLL 3 (EXPECTATIONS) -->
     <section class="slide">
       <div class="slide-inner">
-        <span class="eyebrow">INTERACTIVE CHECK-IN • YOUR GOALS</span>
-        <h1>Poll 3: <span>What Do You Want to Achieve Here?</span></h1>
-        <p class="subtitle">Before we write a single prompt, tell me your #1 goal so I can tailor our class projects to what actually matters to you.</p>
+        <span class="eyebrow">04 • YOUR EXPECTATIONS</span>
+        <h1>Live Poll 3: <span>What Do You Want to Achieve?</span></h1>
+        <p class="subtitle">Tell me your #1 goal in 15 seconds so I can tailor our class builds to what matters most to this cohort.</p>
         <div class="poll-box" data-poll="goal">
           <div class="poll-header">
-            <h3>Pick your main goal for this cohort:</h3>
-            <span class="poll-hint">Click to vote</span>
+            <h3>What is your main goal for this cohort?</h3>
+            <span class="timer-pill" onclick="launchPoll('goal', 'Poll 3: What is your main goal for this cohort?', ['A. Build a tool for my business / work', 'B. Freelance & build apps for clients', 'C. Automate repetitive daily tasks', 'D. Learn AI coding from scratch'], this)">▶ Start 15s Timer</span>
           </div>
-          <div class="poll-opt" onclick="vote(this)"><div class="poll-fill"></div><span class="poll-label"><strong>A.</strong> Build a real web app or tool for my business / work</span><span class="poll-stat">0%</span></div>
-          <div class="poll-opt" onclick="vote(this)"><div class="poll-fill"></div><span class="poll-label"><strong>B.</strong> Learn to build &amp; ship apps for clients (freelancing)</span><span class="poll-stat">0%</span></div>
-          <div class="poll-opt" onclick="vote(this)"><div class="poll-fill"></div><span class="poll-label"><strong>C.</strong> Automate repetitive daily tasks without hiring a developer</span><span class="poll-stat">0%</span></div>
-          <div class="poll-opt" onclick="vote(this)"><div class="poll-fill"></div><span class="poll-label"><strong>D.</strong> Understand how AI coding works from scratch</span><span class="poll-stat">0%</span></div>
+          <div class="poll-opt" onclick="localVote('goal', 0)"><div class="poll-fill"></div><span class="poll-label"><strong>A.</strong> Build a real web app or tool for my business / work</span><span class="poll-stat">0% (0)</span></div>
+          <div class="poll-opt" onclick="localVote('goal', 1)"><div class="poll-fill"></div><span class="poll-label"><strong>B.</strong> Learn to build &amp; ship apps for clients (freelancing)</span><span class="poll-stat">0% (0)</span></div>
+          <div class="poll-opt" onclick="localVote('goal', 2)"><div class="poll-fill"></div><span class="poll-label"><strong>C.</strong> Automate repetitive daily tasks without hiring a dev</span><span class="poll-stat">0% (0)</span></div>
+          <div class="poll-opt" onclick="localVote('goal', 3)"><div class="poll-fill"></div><span class="poll-label"><strong>D.</strong> Understand how AI coding works from scratch</span><span class="poll-stat">0% (0)</span></div>
         </div>
-        <div class="callout"><strong>Class Promise:</strong> By the end of this program, you won’t just watch videos—you’ll have a live, working app you built yourself.</div>
       </div>
     </section>
 
-    <!-- SLIDE 4: THE 4 SIMPLE BUCKETS -->
+    <!-- SLIDE 5: 4 SIMPLE BUCKETS -->
     <section class="slide">
       <div class="slide-inner">
-        <span class="eyebrow">CORE CONCEPT • ZERO JARGON</span>
+        <span class="eyebrow">05 • CORE CONCEPT (ZERO JARGON)</span>
         <h1>Every App Has <span>4 Simple Buckets</span> (The Restaurant Model)</h1>
-        <p class="subtitle">When beginners think of an app as one big mystery, AI gets confused. Split any idea into these 4 parts first:</p>
+        <p class="subtitle">When beginners treat an app as one big mystery, AI gets confused. Split any idea into these 4 parts first:</p>
         <div class="grid-4">
           <div class="card" style="border-top:3px solid #f59e0b;">
             <div class="mono" style="font-size:0.74rem;color:#f59e0b;margin-bottom:6px;">01 • DINING ROOM</div>
@@ -406,20 +463,24 @@
       </div>
     </section>
 
-    <!-- SLIDE 5: PICK WHICH PROMPT MAKES SENSE -->
+    <!-- SLIDE 6: LIVE CHALLENGE 1 -->
     <section class="slide">
       <div class="slide-inner">
-        <span class="eyebrow">CONCEPT CHECK #1 • SPOT THE DIFFERENCE</span>
-        <h1>Quick Challenge: <span>Pick Which Prompt Makes Sense</span></h1>
-        <p class="subtitle">If you wanted AI to build a usable business tool on the first try, would you send Prompt A or Prompt B?</p>
+        <span class="eyebrow">06 • LIVE CONCEPT CHECK #1</span>
+        <h1>15-Second Challenge: <span>Pick Which Prompt Makes Sense</span></h1>
+        <p class="subtitle">Vote on your device—which prompt gives you a usable business app on the first try?</p>
+        <div style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;">
+          <span class="timer-pill" onclick="launchPoll('q1', 'Challenge 1: Which prompt makes more sense?', ['Option A: 1-Line Wish', 'Option B: Structured Prompt'], this)">▶ Start 15s Timer</span>
+          <span class="mono" style="font-size:0.78rem;color:#6ee7b7;" id="q1Votes">Votes: A (0) • B (0)</span>
+        </div>
         <div class="grid-2">
-          <div class="choice-card" onclick="pickQuiz(this, false, 'q1', 'Not quite! Prompt A leaves the AI guessing what industry, features, and layout you want—so it usually builds generic fluff.')">
-            <span class="choice-badge">OPTION A</span>
+          <div class="choice-card" onclick="pickQuiz(this, false, 'q1', 'Not quite! Prompt A leaves the AI guessing your industry, features, and layout—so it builds generic fluff.')">
+            <div class="choice-top"><span class="choice-badge">OPTION A</span></div>
             <h3>The 1-Line Wish</h3>
             <div class="prompt-code">"Build me an app for my business."</div>
           </div>
-          <div class="choice-card" onclick="pickQuiz(this, true, 'q1', 'Spot on! Prompt B gives Role + Goal + Exact Features + Constraints—so AI builds something usable on the very first try.')">
-            <span class="choice-badge">OPTION B</span>
+          <div class="choice-card" onclick="pickQuiz(this, true, 'q1', 'Spot on! Prompt B gives Role + Goal + Features + Constraints—so AI builds something usable on the very first try.')">
+            <div class="choice-top"><span class="choice-badge">OPTION B</span></div>
             <h3>The Structured Prompt</h3>
             <div class="prompt-code">"Act as a web developer. Build a clean, single-page Invoice &amp; Receipt Maker for a small bakery. Include customer name, item rows with auto-total, and a Print/Save button. Keep it mobile-friendly."</div>
           </div>
@@ -428,20 +489,24 @@
       </div>
     </section>
 
-    <!-- SLIDE 6: PICK WHICH REASON MAKES MORE SENSE -->
+    <!-- SLIDE 7: LIVE CHALLENGE 2 -->
     <section class="slide">
       <div class="slide-inner">
-        <span class="eyebrow">CONCEPT CHECK #2 • DEBUGGING WITHOUT PANIC</span>
-        <h1>Quick Challenge: <span>Pick Which Reason Makes More Sense</span></h1>
-        <p class="subtitle">When an AI builds the wrong button or breaks a page, what is usually the real reason?</p>
+        <span class="eyebrow">07 • LIVE CONCEPT CHECK #2</span>
+        <h1>15-Second Challenge: <span>Pick Which Reason Makes More Sense</span></h1>
+        <p class="subtitle">When an AI builds a broken button or wrong layout, what is usually the real reason?</p>
+        <div style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;">
+          <span class="timer-pill" onclick="launchPoll('q2', 'Challenge 2: Why do AI apps break?', ['Reason A: AI is too weak', 'Reason B: Missing context / boundaries'], this)">▶ Start 15s Timer</span>
+          <span class="mono" style="font-size:0.78rem;color:#6ee7b7;" id="q2Votes">Votes: A (0) • B (0)</span>
+        </div>
         <div class="grid-2">
           <div class="choice-card" onclick="pickQuiz(this, false, 'q2', 'Actually, AI can build great apps—the real issue is almost always missing context or unclear boundaries in the prompt.')">
-            <span class="choice-badge">REASON A</span>
+            <div class="choice-top"><span class="choice-badge">REASON A</span></div>
             <h3>"AI isn’t smart enough to build real apps."</h3>
             <p style="margin-top:8px;">If it breaks once, you have to throw the whole project away and start over.</p>
           </div>
-          <div class="choice-card" onclick="pickQuiz(this, true, 'q2', 'Exactly right! When context or boundaries are missing, AI guesses. Give it the exact error and tell it what NOT to touch.')">
-            <span class="choice-badge">REASON B</span>
+          <div class="choice-card" onclick="pickQuiz(this, true, 'q2', 'Exactly right! When context or boundaries are missing, AI guesses. Paste the exact error and add one clear constraint.')">
+            <div class="choice-top"><span class="choice-badge">REASON B</span></div>
             <h3>"The prompt lacked context or boundaries, so AI guessed."</h3>
             <p style="margin-top:8px;">Fixing it just means pasting the exact issue and giving one clear constraint.</p>
           </div>
@@ -450,12 +515,12 @@
       </div>
     </section>
 
-    <!-- SLIDE 7: LIVE BUILD & WEEK 1 ACTION -->
+    <!-- SLIDE 8: LIVE BUILD & HOMEWORK -->
     <section class="slide">
       <div class="slide-inner">
-        <span class="eyebrow">LIVE BUILD DEMO &amp; WEEK 1 HOMEWORK</span>
+        <span class="eyebrow">08 • LIVE BUILD DEMO &amp; WEEK 1 HOMEWORK</span>
         <h1>Let’s Build Our First App <span>Live Right Now</span></h1>
-        <p class="subtitle">Watch how Option B turns plain English into a working app in under 5 minutes—then here’s your Week 1 action step:</p>
+        <p class="subtitle">Watch Option B turn plain English into a working Naira calculator in minutes—then here’s your Week 1 assignment:</p>
         <div class="grid-2">
           <div class="card">
             <h3 style="color:#6ee7b7;">Live Demo Prompt (Copy &amp; Run)</h3>
@@ -463,8 +528,8 @@
           </div>
           <div class="card">
             <h3 style="color:#f59e0b;">Your Week 1 Assignment</h3>
-            <p style="margin-bottom:10px;">Before our next class (where we’ll start with the #1 voted platform from Poll 2):</p>
-            <p>1. Write <strong>1 paragraph</strong> describing an app you wish existed for your work or daily life.<br/>
+            <p style="margin-bottom:10px;">Before our next class (starting with the #1 voted platform from Poll 2):</p>
+            <p>1. Write <strong>1 paragraph</strong> describing an app you wish existed for your work.<br/>
                2. Break it into your <strong>4 Buckets</strong> (Frontend, Backend, Database, Deployment).<br/>
                3. Bring it to our next session—we’ll prompt your first version live!</p>
           </div>
@@ -473,9 +538,11 @@
     </section>
 
     <div class="controls">
-      <span class="mono" id="counter">Slide 1 / 7</span>
+      <span class="mono" id="counter">Slide 1 / 8 • Room: ip-demo</span>
       <div class="ctrl-btns">
-        <button onclick="resetPolls()">Reset Polls</button>
+        <button onclick="simulateDemo()" title="Simulate live student votes for demo">Demo Votes</button>
+        <button onclick="exportData()" title="Download JSON report for post-class analysis">Export Report</button>
+        <button onclick="resetPolls()">Reset</button>
         <button onclick="move(-1)">← Prev</button>
         <button class="primary" onclick="move(1)">Next →</button>
       </div>
@@ -483,14 +550,35 @@
   </div>
 
   <script>
+    const params = new URLSearchParams(location.search);
+    const room = (params.get('room') || 'ip-demo').trim();
+    const topic = 'internpulse-poll-' + room.replace(/[^a-zA-Z0-9_-]/g, '');
+    const bc = ('BroadcastChannel' in window) ? new BroadcastChannel(topic) : null;
+
+    const joinUrl = new URL('join.html?room=' + encodeURIComponent(room), location.href).href;
+    document.getElementById('joinUrlText').textContent = joinUrl.replace(/^https?:\/\//, '');
+    document.getElementById('openJoinLink').href = 'join.html?room=' + encodeURIComponent(room);
+    document.getElementById('qrWrap').innerHTML = `<img alt="Join Poll QR" width="132" height="132" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(joinUrl)}" />`;
+
     let idx = 0;
     const slides = document.querySelectorAll('.slide');
     const counter = document.getElementById('counter');
 
+    const votes = {
+      device: [0, 0, 0],
+      platform: [0, 0, 0, 0],
+      goal: [0, 0, 0, 0],
+      q1: [0, 0],
+      q2: [0, 0]
+    };
+    const participants = new Set();
+    const logs = [];
+    let timerInts = {};
+
     function show(n) {
       idx = (n + slides.length) % slides.length;
       slides.forEach((s, i) => s.classList.toggle('active', i === idx));
-      counter.textContent = `Slide ${idx + 1} / ${slides.length}`;
+      counter.textContent = `Slide ${idx + 1} / ${slides.length} • Room: ${room}`;
     }
     function move(d) { show(idx + d); }
 
@@ -499,25 +587,97 @@
       if (e.key === 'ArrowLeft') move(-1);
     });
 
-    function vote(el) {
-      el.dataset.votes = (parseInt(el.dataset.votes || '0', 10) + 1);
-      const box = el.closest('.poll-box');
-      const opts = [...box.querySelectorAll('.poll-opt')];
-      const total = opts.reduce((sum, o) => sum + parseInt(o.dataset.votes || '0', 10), 0);
-      opts.forEach(o => {
-        const v = parseInt(o.dataset.votes || '0', 10);
+    function broadcastState(payload) {
+      if (bc) bc.postMessage(payload);
+      fetch('https://ntfy.sh/' + topic, { method: 'POST', body: JSON.stringify(payload) }).catch(() => {});
+    }
+
+    function launchPoll(pollId, question, options, pillEl) {
+      const endsAt = Date.now() + 15000;
+      broadcastState({ type: 'state', pollId, question, options, endsAt, tag: '15s LIVE POLL' });
+      clearInterval(timerInts[pollId]);
+      const tick = () => {
+        const left = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
+        pillEl.textContent = left > 0 ? `⏱ ${left}s left` : '✓ Closed (Restart)';
+        if (left <= 0) clearInterval(timerInts[pollId]);
+      };
+      tick();
+      timerInts[pollId] = setInterval(tick, 250);
+    }
+
+    function renderPollBars(pollId) {
+      if (pollId === 'q1' || pollId === 'q2') {
+        const arr = votes[pollId];
+        document.getElementById(pollId + 'Votes').textContent = `Votes: A (${arr[0]}) • B (${arr[1]})`;
+        return;
+      }
+      const box = document.querySelector(`.poll-box[data-poll="${pollId}"]`);
+      if (!box) return;
+      const arr = votes[pollId];
+      const total = arr.reduce((a, b) => a + b, 0);
+      [...box.querySelectorAll('.poll-opt')].forEach((opt, i) => {
+        const v = arr[i] || 0;
         const pct = total ? Math.round((v / total) * 100) : 0;
-        o.querySelector('.poll-fill').style.width = pct + '%';
-        o.querySelector('.poll-stat').textContent = `${pct}% (${v})`;
+        opt.querySelector('.poll-fill').style.width = pct + '%';
+        opt.querySelector('.poll-stat').textContent = `${pct}% (${v})`;
       });
     }
 
+    function recordVote(pollId, optionIdx, name) {
+      if (!votes[pollId] || votes[pollId][optionIdx] === undefined) return;
+      votes[pollId][optionIdx]++;
+      if (name) {
+        participants.add(name);
+        document.getElementById('joinedCount').textContent = `${participants.size} joined`;
+      }
+      logs.push({ pollId, optionIdx, name: name || 'Presenter/Demo', ts: new Date().toISOString() });
+      renderPollBars(pollId);
+    }
+
+    function localVote(pollId, optionIdx) {
+      recordVote(pollId, optionIdx, '');
+    }
+
+    function handleIncoming(msg) {
+      if (!msg) return;
+      if (msg.type === 'hello' && msg.name) {
+        participants.add(msg.name);
+        document.getElementById('joinedCount').textContent = `${participants.size} joined`;
+      }
+      if (msg.type === 'vote') {
+        recordVote(msg.pollId, msg.option, msg.name);
+      }
+    }
+
+    if (bc) bc.onmessage = (e) => handleIncoming(e.data);
+    try {
+      const ws = new WebSocket(`wss://ntfy.sh/${topic}/ws`);
+      ws.onmessage = (ev) => {
+        try {
+          const outer = JSON.parse(ev.data);
+          if (outer.event === 'message' && outer.message) handleIncoming(JSON.parse(outer.message));
+        } catch {}
+      };
+    } catch {}
+
+    function simulateDemo() {
+      const activeSlide = idx + 1;
+      const sample = (pollId, weights) => {
+        weights.forEach((count, optIdx) => {
+          for (let k = 0; k < count; k++) {
+            setTimeout(() => recordVote(pollId, optIdx, 'Student-' + Math.floor(Math.random() * 90 + 10)), Math.random() * 1800);
+          }
+        });
+      };
+      if (activeSlide === 3) { sample('device', [11, 3, 4]); sample('platform', [10, 4, 1, 3]); }
+      else if (activeSlide === 4) { sample('goal', [7, 5, 4, 2]); }
+      else if (activeSlide === 6) { sample('q1', [2, 16]); }
+      else if (activeSlide === 7) { sample('q2', [3, 15]); }
+    }
+
     function resetPolls() {
-      document.querySelectorAll('.poll-opt').forEach(o => {
-        o.dataset.votes = '0';
-        o.querySelector('.poll-fill').style.width = '0%';
-        o.querySelector('.poll-stat').textContent = '0%';
-      });
+      Object.keys(votes).forEach(k => { votes[k] = votes[k].map(() => 0); renderPollBars(k); });
+      logs.length = 0;
       document.querySelectorAll('.choice-card').forEach(c => c.classList.remove('correct', 'wrong'));
       document.querySelectorAll('.feedback-box').forEach(f => { f.classList.remove('show'); f.textContent = ''; });
     }
@@ -530,6 +690,15 @@
       fb.textContent = msg;
       fb.style.borderLeftColor = isCorrect ? 'var(--accent)' : 'var(--red)';
       fb.classList.add('show');
+    }
+
+    function exportData() {
+      const report = { room, exportedAt: new Date().toISOString(), participants: [...participants], summary: votes, events: logs };
+      const blob = new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `internpulse-class-report-${room}.json`;
+      a.click();
     }
   </script>
 </body>

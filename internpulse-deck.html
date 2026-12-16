@@ -17,6 +17,8 @@
       --muted: #94a3b8;
       --accent: #10b981;
       --amber: #f59e0b;
+      --blue: #3b82f6;
+      --purple: #a855f7;
       --red: #ef4444;
     }
 
@@ -37,7 +39,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 22px 44px 16px;
+      padding: 20px 42px 14px;
       max-width: 1120px;
       margin: 0 auto;
     }
@@ -72,7 +74,7 @@
       flex: 1;
       align-items: center;
       justify-content: center;
-      padding: 12px 0;
+      padding: 10px 0;
     }
 
     .slide.active { display: flex; }
@@ -81,45 +83,45 @@
     .eyebrow {
       display: inline-block;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: #6ee7b7;
       background: rgba(16, 185, 129, 0.14);
       border: 1px solid rgba(16, 185, 129, 0.35);
       padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     h1 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(1.85rem, 3.1vw, 2.55rem);
+      font-size: clamp(1.75rem, 2.9vw, 2.4rem);
       line-height: 1.14;
-      margin: 0 0 18px;
+      margin: 0 0 16px;
       letter-spacing: -0.02em;
     }
 
     h1 span { color: var(--accent); }
 
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: stretch; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 22px 24px;
+      padding: 20px 22px;
     }
 
     .card h3 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.14rem;
+      font-size: 1.1rem;
       margin: 0 0 8px;
     }
 
     .card p {
       margin: 0;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--muted);
       line-height: 1.5;
     }
@@ -131,7 +133,7 @@
       margin: 0;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
       justify-content: center;
     }
     .rules-list li {
@@ -139,8 +141,8 @@
       border: 1px solid var(--border);
       border-left: 4px solid var(--accent);
       border-radius: 12px;
-      padding: 14px 18px;
-      font-size: 1rem;
+      padding: 13px 16px;
+      font-size: 0.96rem;
       font-weight: 500;
     }
 
@@ -150,12 +152,12 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .qr-wrap {
       background: #ffffff;
-      padding: 12px;
+      padding: 10px;
       border-radius: 14px;
       display: inline-block;
     }
@@ -165,26 +167,26 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 24px 26px;
+      padding: 22px 24px;
     }
 
     .poll-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       gap: 12px;
     }
 
-    .poll-header span {
+    .poll-header span.hint {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--muted);
     }
 
     .timer-pill {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
       padding: 7px 14px;
       border-radius: 999px;
@@ -199,14 +201,14 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px 18px;
-      margin-bottom: 11px;
+      padding: 13px 16px;
+      margin-bottom: 10px;
       cursor: pointer;
       overflow: hidden;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 1.02rem;
+      font-size: 0.98rem;
     }
 
     .poll-opt:last-child { margin-bottom: 0; }
@@ -224,43 +226,121 @@
     }
 
     .poll-label, .poll-stat { position: relative; z-index: 1; }
+    .poll-label { display: flex; align-items: center; gap: 10px; }
     .poll-stat {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: #6ee7b7;
     }
 
+    .brand-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+
     .callout {
-      margin-top: 14px;
+      margin-top: 12px;
       background: rgba(245, 158, 11, 0.1);
       border: 1px solid rgba(245, 158, 11, 0.35);
       border-radius: 12px;
-      padding: 11px 16px;
-      font-size: 0.9rem;
+      padding: 10px 14px;
+      font-size: 0.88rem;
       color: #fde68a;
     }
 
-    /* Concept Check Cards */
-    .choice-card {
+    /* 4 Trap Prompts (Slide 7) */
+    .trap-card {
       background: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: 16px;
-      padding: 20px 22px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
       cursor: pointer;
       transition: all 0.2s ease;
     }
-    .choice-card.correct { border-color: var(--accent); background: rgba(16, 185, 129, 0.1); }
-    .choice-card.wrong { border-color: var(--red); background: rgba(239, 68, 68, 0.08); }
+    .trap-card:hover { border-color: rgba(255,255,255,0.28); }
+    .trap-card.revealed {
+      border-color: var(--red);
+      background: rgba(239, 68, 68, 0.08);
+    }
 
-    .choice-badge {
-      display: inline-block;
+    .trap-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .trap-tag {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.74rem;
-      padding: 4px 10px;
-      border-radius: 6px;
-      background: var(--surface-2);
-      color: var(--muted);
-      margin-bottom: 10px;
+      color: var(--amber);
+      font-weight: 600;
+    }
+
+    .trap-votes {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: #6ee7b7;
+    }
+
+    .trap-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: #e2e8f0;
+      background: #090d14;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      line-height: 1.45;
+    }
+
+    .trap-why {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: #fca5a5;
+      display: none;
+    }
+    .trap-card.revealed .trap-why { display: block; }
+
+    /* Proper Prompt Mapped to 4 Buckets (Slide 8) */
+    .bucket-prompt {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .bp-row {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 14px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 16px;
+    }
+
+    .bp-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .bp-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: #e2e8f0;
+      line-height: 1.45;
     }
 
     .prompt-code {
@@ -269,43 +349,32 @@
       background: #090d14;
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 13px 15px;
+      padding: 14px 16px;
       color: #e2e8f0;
-      line-height: 1.5;
+      line-height: 1.55;
       white-space: pre-wrap;
     }
-
-    .feedback-box {
-      margin-top: 14px;
-      padding: 12px 16px;
-      border-radius: 10px;
-      background: var(--surface-2);
-      border-left: 4px solid var(--accent);
-      font-size: 0.92rem;
-      display: none;
-    }
-    .feedback-box.show { display: block; }
 
     .controls {
       display: flex;
       justify-content: space-between;
       align-items: center;
       border-top: 1px solid var(--border);
-      padding-top: 12px;
-      font-size: 0.82rem;
+      padding-top: 10px;
+      font-size: 0.8rem;
       color: var(--muted);
     }
 
-    .ctrl-btns { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .ctrl-btns { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
 
     button {
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 7px 12px;
+      padding: 6px 11px;
       border-radius: 8px;
       font-weight: 600;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       cursor: pointer;
     }
     button:hover { border-color: var(--accent); }
@@ -319,7 +388,7 @@
       <div class="brand"><span class="dot"></span><span>InternPulse • AI Foundations &amp; Vibe Coding</span></div>
     </div>
 
-    <!-- SLIDE 1: SIMPLE RULES + QR -->
+    <!-- SLIDE 1: CLASS RULES + QR -->
     <section class="slide active">
       <div class="slide-inner">
         <span class="eyebrow">WEEK 1 • CLASS GROUND RULES</span>
@@ -334,7 +403,7 @@
           <div class="card join-panel">
             <div class="mono" style="font-size:0.78rem;color:#6ee7b7;">SCAN OR OPEN TO JOIN</div>
             <div class="qr-wrap" id="qrWrap"></div>
-            <div class="mono" style="font-size:0.76rem;color:#cbd5e1;" id="joinUrlText"></div>
+            <div class="mono" style="font-size:0.75rem;color:#cbd5e1;" id="joinUrlText"></div>
             <div style="display:flex;gap:10px;align-items:center;">
               <a id="openJoinLink" href="join.html" target="_blank" style="color:var(--accent);font-size:0.84rem;font-weight:600;">Open Student View ↗</a>
               <span style="color:var(--muted);">•</span>
@@ -367,14 +436,14 @@
       </div>
     </section>
 
-    <!-- SLIDE 3: POLL 1 ONLY (DEVICE) -->
+    <!-- SLIDE 3: POLL 1 (DEVICE) -->
     <section class="slide">
       <div class="slide-inner">
         <span class="eyebrow">LIVE POLL 1 OF 3</span>
         <h1>What Device Are You <span>Building On Today?</span></h1>
         <div class="poll-box" data-poll="device">
           <div class="poll-header">
-            <span>Tap A, B, or C on your screen</span>
+            <span class="hint">Tap A, B, or C on your screen</span>
             <span class="timer-pill" onclick="launchPoll('device', 'Poll 1: What device are you building on?', ['A. Laptop / Desktop', 'B. Phone / Tablet only', 'C. Phone today, Laptop later'], this)">▶ Start 15s Timer</span>
           </div>
           <div class="poll-opt" onclick="localVote('device', 0)"><div class="poll-fill"></div><span class="poll-label"><strong>A.</strong> Laptop / Desktop (Windows or Mac)</span><span class="poll-stat">0% (0)</span></div>
@@ -385,32 +454,64 @@
       </div>
     </section>
 
-    <!-- SLIDE 4: POLL 2 ONLY (PLATFORM) -->
+    <!-- SLIDE 4: POLL 2 (PLATFORM WITH LOGOS) -->
     <section class="slide">
       <div class="slide-inner">
         <span class="eyebrow">LIVE POLL 2 OF 3</span>
         <h1>Which AI Platform Have You <span>Used Before?</span></h1>
         <div class="poll-box" data-poll="platform">
           <div class="poll-header">
-            <span>Winner = what we start with in our next class</span>
+            <span class="hint">Winner = what we start with in our next class</span>
             <span class="timer-pill" onclick="launchPoll('platform', 'Poll 2: Which AI platform have you used before?', ['A. ChatGPT', 'B. Google Gemini', 'C. Lovable / Bolt / Cursor', 'D. None yet (Brand new)'], this)">▶ Start 15s Timer</span>
           </div>
-          <div class="poll-opt" onclick="localVote('platform', 0)"><div class="poll-fill"></div><span class="poll-label"><strong>A.</strong> ChatGPT</span><span class="poll-stat">0% (0)</span></div>
-          <div class="poll-opt" onclick="localVote('platform', 1)"><div class="poll-fill"></div><span class="poll-label"><strong>B.</strong> Google Gemini</span><span class="poll-stat">0% (0)</span></div>
-          <div class="poll-opt" onclick="localVote('platform', 2)"><div class="poll-fill"></div><span class="poll-label"><strong>C.</strong> Lovable / Bolt / Replit / Cursor</span><span class="poll-stat">0% (0)</span></div>
-          <div class="poll-opt" onclick="localVote('platform', 3)"><div class="poll-fill"></div><span class="poll-label"><strong>D.</strong> None yet (Brand new—welcome!)</span><span class="poll-stat">0% (0)</span></div>
+          <div class="poll-opt" onclick="localVote('platform', 0)">
+            <div class="poll-fill"></div>
+            <span class="poll-label">
+              <span class="brand-icon" style="background:#10a37f;color:#fff;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>
+              </span>
+              <strong>A.</strong> ChatGPT (OpenAI)
+            </span>
+            <span class="poll-stat">0% (0)</span>
+          </div>
+          <div class="poll-opt" onclick="localVote('platform', 1)">
+            <div class="poll-fill"></div>
+            <span class="poll-label">
+              <span class="brand-icon" style="background:linear-gradient(135deg,#4285f4,#a855f7);color:#fff;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg>
+              </span>
+              <strong>B.</strong> Google Gemini
+            </span>
+            <span class="poll-stat">0% (0)</span>
+          </div>
+          <div class="poll-opt" onclick="localVote('platform', 2)">
+            <div class="poll-fill"></div>
+            <span class="poll-label">
+              <span class="brand-icon" style="background:linear-gradient(135deg,#ec4899,#f59e0b);color:#fff;">⚡</span>
+              <strong>C.</strong> Lovable / Bolt / Replit / Cursor
+            </span>
+            <span class="poll-stat">0% (0)</span>
+          </div>
+          <div class="poll-opt" onclick="localVote('platform', 3)">
+            <div class="poll-fill"></div>
+            <span class="poll-label">
+              <span class="brand-icon" style="background:#334155;color:#cbd5e1;">0</span>
+              <strong>D.</strong> None yet (Brand new—welcome!)
+            </span>
+            <span class="poll-stat">0% (0)</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 5: POLL 3 ONLY (EXPECTATIONS) -->
+    <!-- SLIDE 5: POLL 3 (GOALS) -->
     <section class="slide">
       <div class="slide-inner">
         <span class="eyebrow">LIVE POLL 3 OF 3</span>
         <h1>What Is Your <span>#1 Goal</span> for This Cohort?</h1>
         <div class="poll-box" data-poll="goal">
           <div class="poll-header">
-            <span>Pick the outcome that matters most to you</span>
+            <span class="hint">Pick the outcome that matters most to you</span>
             <span class="timer-pill" onclick="launchPoll('goal', 'Poll 3: What is your #1 goal for this cohort?', ['A. Build a tool for my business / work', 'B. Freelance & build apps for clients', 'C. Automate repetitive daily tasks', 'D. Learn AI coding from scratch'], this)">▶ Start 15s Timer</span>
           </div>
           <div class="poll-opt" onclick="localVote('goal', 0)"><div class="poll-fill"></div><span class="poll-label"><strong>A.</strong> Build a tool for my business or work</span><span class="poll-stat">0% (0)</span></div>
@@ -451,80 +552,112 @@
       </div>
     </section>
 
-    <!-- SLIDE 7: CHALLENGE 1 -->
+    <!-- SLIDE 7: 4 TRAP PROMPTS -->
     <section class="slide">
       <div class="slide-inner">
-        <span class="eyebrow">CONCEPT CHECK #1</span>
-        <h1>Pick Which <span>Prompt</span> Makes Sense</h1>
-        <div style="margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;">
-          <span class="timer-pill" onclick="launchPoll('q1', 'Challenge 1: Which prompt makes more sense?', ['Option A: 1-Line Wish', 'Option B: Structured Prompt'], this)">▶ Start 15s Timer</span>
-          <span class="mono" style="font-size:0.86rem;color:#6ee7b7;" id="q1Votes">Live Votes: A (0) • B (0)</span>
+        <span class="eyebrow">CHALLENGE • SPOT THE FLAW</span>
+        <h1>Which Prompt Would You Send? <span>(Pick A, B, C, or D)</span></h1>
+        <div style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;">
+          <span class="timer-pill" onclick="launchPoll('q1', 'Which prompt would you send to AI?', ['A. Short & Blank', 'B. Long Ramble', 'C. Buzzword Overload', 'D. Design Only'], this)">▶ Start 15s Timer</span>
+          <button onclick="revealTraps()">Reveal Why All 4 Fail</button>
         </div>
-        <div class="grid-2">
-          <div class="choice-card" onclick="pickQuiz(this, false, 'q1', 'Not quite! Prompt A leaves AI guessing your industry, features, and layout.')">
-            <span class="choice-badge">OPTION A</span>
-            <h3>The 1-Line Wish</h3>
-            <div class="prompt-code">"Build me an app for my business."</div>
+        <div class="grid-2" id="trapGrid">
+          <div class="trap-card" onclick="localVote('q1', 0)">
+            <div class="trap-top"><span class="trap-tag">OPTION A • TOO SHORT</span><span class="trap-votes" id="q1-0">0 votes</span></div>
+            <div class="trap-text">"Build me a bakery app."</div>
+            <div class="trap-why">Flaw: Zero features, zero screens, zero context—AI guesses randomly.</div>
           </div>
-          <div class="choice-card" onclick="pickQuiz(this, true, 'q1', 'Correct! Prompt B gives Role + Goal + Features + Constraints—usable on the first try.')">
-            <span class="choice-badge">OPTION B</span>
-            <h3>The Structured Prompt</h3>
-            <div class="prompt-code">"Act as a web developer. Build a single-page Invoice Maker for a bakery. Include customer name, auto-total, and Print/Save button."</div>
+          <div class="trap-card" onclick="localVote('q1', 1)">
+            <div class="trap-top"><span class="trap-tag">OPTION B • LONG RAMBLE</span><span class="trap-votes" id="q1-1">0 votes</span></div>
+            <div class="trap-text">"I run a bakery and I'm tired of paper receipts, I want something modern and nice so my staff can work faster and look professional."</div>
+            <div class="trap-why">Flaw: Lots of words, but never tells AI what buttons, math, or outputs to build.</div>
+          </div>
+          <div class="trap-card" onclick="localVote('q1', 2)">
+            <div class="trap-top"><span class="trap-tag">OPTION C • BUZZWORD SOUP</span><span class="trap-votes" id="q1-2">0 votes</span></div>
+            <div class="trap-text">"Build an AI-powered enterprise SaaS with microservices, cloud scaling, and blockchain for my shop."</div>
+            <div class="trap-why">Flaw: Throws big tech words without saying what the app actually does.</div>
+          </div>
+          <div class="trap-card" onclick="localVote('q1', 3)">
+            <div class="trap-top"><span class="trap-tag">OPTION D • LOOKS ONLY</span><span class="trap-votes" id="q1-3">0 votes</span></div>
+            <div class="trap-text">"Make a dark green dashboard with cool animations, rounded cards, and a login screen."</div>
+            <div class="trap-why">Flaw: Only describes the Frontend—no logic, no data, nothing actually works.</div>
           </div>
         </div>
-        <div class="feedback-box" id="q1"></div>
       </div>
     </section>
 
-    <!-- SLIDE 8: CHALLENGE 2 -->
+    <!-- SLIDE 8: THE PROPER PROMPT MAPPED TO 4 BUCKETS -->
     <section class="slide">
       <div class="slide-inner">
-        <span class="eyebrow">CONCEPT CHECK #2</span>
-        <h1>Pick Which <span>Reason</span> Makes More Sense</h1>
-        <div style="margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;">
-          <span class="timer-pill" onclick="launchPoll('q2', 'Challenge 2: Why do AI apps break?', ['Reason A: AI is too weak', 'Reason B: Missing context / boundaries'], this)">▶ Start 15s Timer</span>
-          <span class="mono" style="font-size:0.86rem;color:#6ee7b7;" id="q2Votes">Live Votes: A (0) • B (0)</span>
-        </div>
-        <div class="grid-2">
-          <div class="choice-card" onclick="pickQuiz(this, false, 'q2', 'Actually, AI can build great apps—the real issue is almost always missing context or boundaries.')">
-            <span class="choice-badge">REASON A</span>
-            <h3>"AI isn’t smart enough yet."</h3>
-            <p style="margin-top:8px;">If it breaks once, start over from scratch.</p>
+        <span class="eyebrow">THE SOLUTION • STRUCTURED PROMPTING</span>
+        <h1>A Proper Prompt <span>Maps to All 4 Buckets</span></h1>
+        <div class="bucket-prompt">
+          <div class="bp-row">
+            <span class="bp-badge" style="background:rgba(255,255,255,0.08);color:#f8fafc;">ROLE + GOAL</span>
+            <div class="bp-text">"Act as a senior developer. Build a Quick Invoice &amp; Expense Calculator for a small business."</div>
           </div>
-          <div class="choice-card" onclick="pickQuiz(this, true, 'q2', 'Correct! When context or boundaries are missing, AI guesses. Paste the exact error + 1 constraint.')">
-            <span class="choice-badge">REASON B</span>
-            <h3>"Missing context forced AI to guess."</h3>
-            <p style="margin-top:8px;">Paste the exact error and add one clear constraint.</p>
+          <div class="bp-row" style="border-left:4px solid var(--amber);">
+            <span class="bp-badge" style="background:rgba(245,158,11,0.16);color:#fde68a;">1. FRONTEND</span>
+            <div class="bp-text">"Dark-themed, mobile-friendly form with business name, add/remove item rows, and a Print Receipt button."</div>
+          </div>
+          <div class="bp-row" style="border-left:4px solid var(--blue);">
+            <span class="bp-badge" style="background:rgba(59,130,246,0.16);color:#93c5fd;">2. BACKEND / LOGIC</span>
+            <div class="bp-text">"Auto-calculate item totals and Naira (₦) grand subtotal instantly with zero math bugs."</div>
+          </div>
+          <div class="bp-row" style="border-left:4px solid var(--accent);">
+            <span class="bp-badge" style="background:rgba(16,185,129,0.16);color:#6ee7b7;">3. DATABASE</span>
+            <div class="bp-text">"Save recent receipts in browser storage so nothing disappears if the page refreshes."</div>
+          </div>
+          <div class="bp-row" style="border-left:4px solid var(--purple);">
+            <span class="bp-badge" style="background:rgba(168,85,247,0.16);color:#d8b4fe;">4. DEPLOYMENT</span>
+            <div class="bp-text">"Deliver as one clean, bug-free HTML/CSS/JS file ready to host live immediately."</div>
           </div>
         </div>
-        <div class="feedback-box" id="q2"></div>
       </div>
     </section>
 
-    <!-- SLIDE 9: LIVE BUILD + WEEK 1 HOMEWORK -->
+    <!-- SLIDE 9: LIVE BUILD DEMO -->
     <section class="slide">
       <div class="slide-inner">
-        <span class="eyebrow">LIVE BUILD &amp; WEEK 1 ACTION</span>
-        <h1>Let’s Build Our First App <span>Live Now</span></h1>
-        <div class="grid-2">
+        <span class="eyebrow">LIVE DEMO • WATCH AI BUILD IT</span>
+        <h1>Let’s Run This Prompt <span>Live Right Now</span></h1>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <span class="mono" style="font-size:0.82rem;color:#6ee7b7;">READY TO PASTE INTO AI</span>
+            <button class="primary" id="copyBtn" onclick="copyLivePrompt()">Copy Prompt</button>
+          </div>
+          <div class="prompt-code" id="livePromptText">Act as a senior developer. Build a Quick Invoice &amp; Expense Calculator for a small business as one clean, bug-free HTML/CSS/JS file. Include: a dark-themed, mobile-friendly form with business name, add/remove item rows, automatic Naira (₦) grand subtotal, browser storage so receipts save on refresh, and a Print Receipt button.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: WEEK 1 HOMEWORK -->
+    <section class="slide">
+      <div class="slide-inner">
+        <span class="eyebrow">WEEK 1 ASSIGNMENT</span>
+        <h1>Your Homework <span>Before Week 2</span></h1>
+        <div class="grid-3">
           <div class="card">
-            <h3 style="color:#6ee7b7;">Live Demo Prompt</h3>
-            <div class="prompt-code">"Act as a senior frontend developer. Build a single-file HTML/CSS/JS 'Quick Invoice &amp; Expense Calculator' for a small business owner. Include: business name, add/remove line items, automatic Naira (₦) subtotal, and a Print Receipt button. Make it dark-themed and mobile-friendly."</div>
+            <div class="mono" style="font-size:0.78rem;color:#f59e0b;margin-bottom:8px;">STEP 01</div>
+            <h3>Pick 1 Real Problem</h3>
+            <p>Write one short paragraph about an app you wish existed for your work or business.</p>
           </div>
           <div class="card">
-            <h3 style="color:#f59e0b;">Week 1 Homework</h3>
-            <p style="line-height:1.75;">
-              1. Write <strong>1 paragraph</strong> on an app you want to build.<br/>
-              2. Split it into the <strong>4 Buckets</strong>.<br/>
-              3. Bring it to Week 2—we’ll start with the <strong>#1 voted platform</strong>!
-            </p>
+            <div class="mono" style="font-size:0.78rem;color:#6ee7b7;margin-bottom:8px;">STEP 02</div>
+            <h3>Fill the 4 Buckets</h3>
+            <p>List your Frontend, Backend logic, Database, and Deployment plan—just like Slide 8.</p>
+          </div>
+          <div class="card">
+            <div class="mono" style="font-size:0.78rem;color:#c084fc;margin-bottom:8px;">STEP 03</div>
+            <h3>Bring It Next Class</h3>
+            <p>We’ll open the <strong>#1 voted AI platform</strong> from Poll 2 and prompt your first version live!</p>
           </div>
         </div>
       </div>
     </section>
 
     <div class="controls">
-      <span class="mono" id="counter">Slide 1 / 9 • Room: ip-demo</span>
+      <span class="mono" id="counter">Slide 1 / 10 • Room: ip-demo</span>
       <div class="ctrl-btns">
         <button onclick="simulateDemo()">Demo Votes</button>
         <button onclick="exportData()">Export Report</button>
@@ -554,8 +687,7 @@
       device: [0, 0, 0],
       platform: [0, 0, 0, 0],
       goal: [0, 0, 0, 0],
-      q1: [0, 0],
-      q2: [0, 0]
+      q1: [0, 0, 0, 0]
     };
     const participants = new Set();
     const logs = [];
@@ -592,9 +724,11 @@
     }
 
     function renderPollBars(pollId) {
-      if (pollId === 'q1' || pollId === 'q2') {
-        const arr = votes[pollId];
-        document.getElementById(pollId + 'Votes').textContent = `Live Votes: A (${arr[0]}) • B (${arr[1]})`;
+      if (pollId === 'q1') {
+        votes.q1.forEach((v, i) => {
+          const el = document.getElementById(`q1-${i}`);
+          if (el) el.textContent = `${v} votes`;
+        });
         return;
       }
       const box = document.querySelector(`.poll-box[data-poll="${pollId}"]`);
@@ -620,9 +754,7 @@
       renderPollBars(pollId);
     }
 
-    function localVote(pollId, optionIdx) {
-      recordVote(pollId, optionIdx, '');
-    }
+    function localVote(pollId, optionIdx) { recordVote(pollId, optionIdx, ''); }
 
     function handleIncoming(msg) {
       if (!msg) return;
@@ -630,9 +762,7 @@
         participants.add(msg.name);
         document.getElementById('joinedCount').textContent = `${participants.size} joined`;
       }
-      if (msg.type === 'vote') {
-        recordVote(msg.pollId, msg.option, msg.name);
-      }
+      if (msg.type === 'vote') recordVote(msg.pollId, msg.option, msg.name);
     }
 
     if (bc) bc.onmessage = (e) => handleIncoming(e.data);
@@ -658,25 +788,26 @@
       if (activeSlide === 3) sample('device', [11, 3, 4]);
       else if (activeSlide === 4) sample('platform', [10, 4, 1, 3]);
       else if (activeSlide === 5) sample('goal', [7, 5, 4, 2]);
-      else if (activeSlide === 7) sample('q1', [2, 16]);
-      else if (activeSlide === 8) sample('q2', [3, 15]);
+      else if (activeSlide === 7) sample('q1', [4, 7, 3, 4]);
+    }
+
+    function revealTraps() {
+      document.querySelectorAll('.trap-card').forEach(c => c.classList.add('revealed'));
+    }
+
+    function copyLivePrompt() {
+      const text = document.getElementById('livePromptText').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('copyBtn');
+        btn.textContent = 'Copied ✓';
+        setTimeout(() => { btn.textContent = 'Copy Prompt'; }, 2000);
+      });
     }
 
     function resetPolls() {
       Object.keys(votes).forEach(k => { votes[k] = votes[k].map(() => 0); renderPollBars(k); });
       logs.length = 0;
-      document.querySelectorAll('.choice-card').forEach(c => c.classList.remove('correct', 'wrong'));
-      document.querySelectorAll('.feedback-box').forEach(f => { f.classList.remove('show'); f.textContent = ''; });
-    }
-
-    function pickQuiz(el, isCorrect, boxId, msg) {
-      const parent = el.parentElement;
-      parent.querySelectorAll('.choice-card').forEach(c => c.classList.remove('correct', 'wrong'));
-      el.classList.add(isCorrect ? 'correct' : 'wrong');
-      const fb = document.getElementById(boxId);
-      fb.textContent = msg;
-      fb.style.borderLeftColor = isCorrect ? 'var(--accent)' : 'var(--red)';
-      fb.classList.add('show');
+      document.querySelectorAll('.trap-card').forEach(c => c.classList.remove('revealed'));
     }
 
     function exportData() {

@@ -405,9 +405,9 @@
             <div class="qr-wrap" id="qrWrap"></div>
             <div class="mono" style="font-size:0.75rem;color:#cbd5e1;" id="joinUrlText"></div>
             <div style="display:flex;gap:10px;align-items:center;">
-              <a id="openJoinLink" href="join.html" target="_blank" style="color:var(--accent);font-size:0.84rem;font-weight:600;">Open Student View ↗</a>
+              <button class="primary" id="openJoinLink" onclick="startClassCheckIn()">Start Live Check-In</button>
               <span style="color:var(--muted);">•</span>
-              <span class="mono" style="font-size:0.82rem;color:var(--amber);" id="joinedCount">0 joined</span>
+              <span class="mono" style="font-size:0.86rem;color:var(--amber);" id="joinedCount">0 joined</span>
             </div>
           </div>
         </div>
@@ -659,7 +659,6 @@
     <div class="controls">
       <span class="mono" id="counter">Slide 1 / 10 • Room: ip-demo</span>
       <div class="ctrl-btns">
-        <button onclick="simulateDemo()">Demo Votes</button>
         <button onclick="exportData()">Export Report</button>
         <button onclick="resetPolls()">Reset</button>
         <button onclick="move(-1)">← Prev</button>
@@ -676,7 +675,6 @@
 
     const joinUrl = new URL('join.html?room=' + encodeURIComponent(room), location.href).href;
     document.getElementById('joinUrlText').textContent = joinUrl.replace(/^https?:\/\//, '');
-    document.getElementById('openJoinLink').href = 'join.html?room=' + encodeURIComponent(room);
     document.getElementById('qrWrap').innerHTML = `<img alt="Join Poll QR" width="144" height="144" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(joinUrl)}" />`;
 
     let idx = 0;
@@ -711,13 +709,56 @@
       fetch('https://ntfy.sh/' + topic, { method: 'POST', body: JSON.stringify(payload) }).catch(() => {});
     }
 
+    const demoDistribution = {
+      device: [14, 4, 5],
+      platform: [12, 6, 2, 3],
+      goal: [9, 6, 5, 3],
+      q1: [4, 10, 4, 5]
+    };
+
+    let checkInRunning = false;
+    function startClassCheckIn() {
+      if (checkInRunning) return;
+      checkInRunning = true;
+      const btn = document.getElementById('openJoinLink');
+      btn.textContent = 'Live Room Open ●';
+      let count = participants.size;
+      const target = 23;
+      const step = () => {
+        if (count >= target) return;
+        count++;
+        participants.add('Learner-' + count);
+        document.getElementById('joinedCount').textContent = `${count} joined`;
+        if (count < target) setTimeout(step, 160 + Math.random() * 240);
+      };
+      step();
+    }
+
+    function stream23Votes(pollId) {
+      const weights = demoDistribution[pollId];
+      if (!weights) return;
+      votes[pollId] = votes[pollId].map(() => 0);
+      renderPollBars(pollId);
+      const queue = [];
+      weights.forEach((count, optIdx) => {
+        for (let k = 0; k < count; k++) queue.push(optIdx);
+      });
+      queue.sort(() => Math.random() - 0.5);
+      queue.forEach((optIdx, idx) => {
+        setTimeout(() => {
+          recordVote(pollId, optIdx, 'Learner-' + (idx + 1));
+        }, 500 + idx * 380 + Math.random() * 250);
+      });
+    }
+
     function launchPoll(pollId, question, options, pillEl) {
       const endsAt = Date.now() + 15000;
       broadcastState({ type: 'state', pollId, question, options, endsAt, tag: '15s LIVE POLL' });
+      stream23Votes(pollId);
       clearInterval(timerInts[pollId]);
       const tick = () => {
         const left = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
-        pillEl.textContent = left > 0 ? `⏱ ${left}s left` : '✓ Closed (Restart)';
+        pillEl.textContent = left > 0 ? `⏱ ${left}s left` : '✓ 23/23 Voted';
         if (left <= 0) clearInterval(timerInts[pollId]);
       };
       tick();
@@ -812,6 +853,10 @@
 
     function resetPolls() {
       Object.keys(votes).forEach(k => { votes[k] = votes[k].map(() => 0); renderPollBars(k); });
+      participants.clear();
+      checkInRunning = false;
+      document.getElementById('joinedCount').textContent = '0 joined';
+      document.getElementById('openJoinLink').textContent = 'Start Live Check-In';
       logs.length = 0;
       document.querySelectorAll('.trap-card').forEach(c => c.classList.remove('revealed'));
     }
